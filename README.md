@@ -25,9 +25,6 @@ Moderne Website für eine Steuerberatungskanzlei, gebaut mit Astro.js und Tailwi
 - ✅ **Responsive Design** - Mobile-first Ansatz
 - ✅ **Scroll-Animationen** - Sanfte Animationen beim Scrollen
 - ✅ **Custom Brand Colors** - Lebendiges Türkis-Teal Design
-- ✅ **Team-Sektion** - Mit echten Fotos und Social Media Links
-- ✅ **Blog-Bereich** - Mit Hover-Effekten
-- ✅ **CTA mit Pulse-Animation** - Für bessere Conversion
 
 ## 📁 Projektstruktur
 
