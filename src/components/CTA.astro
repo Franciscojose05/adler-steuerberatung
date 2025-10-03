@@ -1,0 +1,42 @@
+<div class="bg-white" id="cta-section">
+  <div class="mx-auto max-w-7xl px-6 pb-24 sm:pb-32 lg:px-8">
+    <h2 class="max-w-2xl text-4xl font-semibold tracking-tight text-balance text-gray-900 sm:text-5xl scroll-fade-in">Lassen Sie uns über Ihre steuerlichen Anliegen sprechen.</h2>
+    <div class="mt-10 flex items-center gap-x-6 scroll-fade-in scroll-stagger-1">
+      <a href="#" id="cta-button" class="rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">Beratungstermin vereinbaren</a>
+      <a href="#" class="text-sm/6 font-semibold text-gray-900">Mehr erfahren <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('#cta-section .scroll-fade-in').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Button pulse animation on scroll
+  const buttonObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-pulse-btn');
+      }
+    });
+  }, observerOptions);
+
+  const ctaButton = document.getElementById('cta-button');
+  if (ctaButton) {
+    buttonObserver.observe(ctaButton);
+  }
+</script>
