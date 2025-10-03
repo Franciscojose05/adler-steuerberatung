@@ -1,10 +1,10 @@
-# Steuerberatung Website mit Astro & Decap CMS
+# Adler Steuerberatung Website
 
-Eine Proof-of-Concept Website für eine Steuerberaterin, gebaut mit Astro und Decap CMS.
+Moderne Website für eine Steuerberatungskanzlei, gebaut mit Astro.js und Tailwind CSS v4.
 
 ## 🚀 Projekt starten
 
-1. **Abhängigkeiten installieren** (falls noch nicht geschehen):
+1. **Abhängigkeiten installieren**:
    ```bash
    npm install
    ```
@@ -16,86 +16,94 @@ Eine Proof-of-Concept Website für eine Steuerberaterin, gebaut mit Astro und De
 
 3. **Website öffnen**:
    - Website: http://localhost:4321
-   - **CMS Admin Interface**: http://localhost:4321/admin
 
 ## ✨ Features
 
-- ✅ **Astro** - Modernes Static Site Framework
-- ✅ **Decap CMS** - Git-basiertes Headless CMS
-- ✅ **Content Collections** - Typsichere Content-Verwaltung
-- ✅ **Blog System** - Vollständiges Blog mit Übersichts- und Detailseiten
-- ✅ **Responsive Design** - Mobile-freundliches Layout
-
-## 📝 Decap CMS nutzen
-
-1. Öffne http://localhost:4321/admin
-2. Das CMS läuft im **Test-Modus** - keine Git-Integration erforderlich
-3. Du kannst direkt loslegen:
-   - **Blog-Artikel** erstellen und bearbeiten
-   - **Seiteninhalte** (Startseite, Leistungen) anpassen
-   - **Bilder hochladen**
+- ✅ **Astro.js** - Modernes Static Site Framework
+- ✅ **Tailwind CSS v4** - Utility-first CSS Framework
+- ✅ **Tailwind Plus Elements** - Interaktive UI-Komponenten
+- ✅ **Responsive Design** - Mobile-first Ansatz
+- ✅ **Scroll-Animationen** - Sanfte Animationen beim Scrollen
+- ✅ **Custom Brand Colors** - Lebendiges Türkis-Teal Design
+- ✅ **Team-Sektion** - Mit echten Fotos und Social Media Links
+- ✅ **Blog-Bereich** - Mit Hover-Effekten
+- ✅ **CTA mit Pulse-Animation** - Für bessere Conversion
 
 ## 📁 Projektstruktur
 
 ```
 /
 ├── public/
-│   └── admin/          # Decap CMS Admin Interface
-│       ├── config.yml  # CMS-Konfiguration
-│       └── index.html
+│   └── images/           # Bilder (Team-Fotos, etc.)
 ├── src/
-│   ├── content/
-│   │   ├── blog/       # Blog-Artikel (Markdown)
-│   │   ├── pages/      # Seiten-Inhalte (Markdown)
-│   │   └── config.ts   # Content Collections Schema
+│   ├── components/
+│   │   ├── Hero.astro          # Hero-Section mit Navigation
+│   │   ├── Features.astro      # Feature-Übersicht
+│   │   ├── Blog.astro          # Blog-Posts
+│   │   ├── Team.astro          # Team-Mitglieder
+│   │   ├── CTA.astro           # Call-to-Action
+│   │   ├── Testimonials.astro  # Kundenstimmen
+│   │   └── Footer.astro        # Footer
 │   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       ├── index.astro      # Startseite
-│       ├── leistungen.astro # Leistungen
-│       ├── kontakt.astro    # Kontakt
-│       └── blog/
-│           ├── index.astro      # Blog-Übersicht
-│           └── [...slug].astro  # Blog-Detailseite
+│   │   └── Layout.astro        # Basis-Layout
+│   ├── pages/
+│   │   └── index.astro         # Startseite
+│   └── styles/
+│       └── app.css             # Globale Styles & Animationen
 └── package.json
 ```
 
 ## 🎨 Anpassungen
 
-### CMS-Konfiguration ändern
-Die CMS-Konfiguration findest du in `public/admin/config.yml`. Hier kannst du:
-- Neue Content-Typen hinzufügen
-- Felder anpassen
-- Backend-Einstellungen ändern (z.B. für Git Gateway in Produktion)
+### Farben ändern
+Die Brand-Farben werden in `src/styles/app.css` definiert:
+```css
+@theme {
+  --color-indigo-400: #2dd4bf;  /* Primärfarbe */
+  --color-indigo-500: #14b8a6;
+  /* ... weitere Abstufungen */
+}
+```
 
-### Styling anpassen
-Die Styles sind direkt in den `.astro` Komponenten definiert. Du kannst:
-- Farben in den CSS-Custom-Properties ändern
-- Layouts und Komponenten nach Bedarf anpassen
+### Team-Mitglieder aktualisieren
+Bilder in `public/images/team/` austauschen und Namen in `src/components/Team.astro` anpassen.
+
+### Animationen anpassen
+Animation-Timing und Effekte in `src/styles/app.css` ändern.
+
+## 🎬 Animationen
+
+- **Hero**: Wort-für-Wort Animation mit nachfolgendem Fade-in
+- **Features**: Staggered Fade-in Effekt
+- **Blog**: Scroll-basierte Animationen mit Hover-Lift
+- **CTA**: Pulsierender Button (2x beim Scrollen in Viewport)
 
 ## 📦 Produktion
 
-Für die Produktion solltest du:
+1. Website builden:
+   ```bash
+   npm run build
+   ```
 
-1. In `public/admin/config.yml` das Backend auf Git Gateway umstellen
-2. Website builden: `npm run build`
-3. Build testen: `npm run preview`
-4. Deploy auf einen Static Host (Netlify, Vercel, etc.)
+2. Build testen:
+   ```bash
+   npm run preview
+   ```
+
+3. Deploy auf Static Host (Netlify, Vercel, etc.)
 
 ## 🧞 Commands
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| Command           | Action                                      |
+| :---------------- | :------------------------------------------ |
+| `npm install`     | Abhängigkeiten installieren                 |
+| `npm run dev`     | Dev-Server starten auf `localhost:4321`     |
+| `npm run build`   | Production Build in `./dist/`               |
+| `npm run preview` | Build lokal testen                          |
 
 ## 🛠 Technologien
 
 - [Astro](https://astro.build)
-- [Decap CMS](https://decapcms.org)
+- [Tailwind CSS v4](https://tailwindcss.com)
+- [Tailwind Plus Elements](https://tailwindcss.com/plus)
 - TypeScript
-- Markdown
