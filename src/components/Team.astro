@@ -5,8 +5,11 @@
       <p class="mt-6 text-lg/8 text-gray-700">Wir sind ein engagiertes Team von Steuerberatern und Fachexperten, die sich mit Leidenschaft für Ihre steuerlichen Belange einsetzen.</p>
     </div>
     <ul role="list" class="mx-auto mt-20 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3">
-      <li>
-        <img src="/images/team/dana_1024.png" alt="" class="aspect-3/2 w-full rounded-2xl object-cover object-[center_20%]" />
+      <li class="team-slide-in team-stagger-1">
+        <div class="relative">
+          <img src="/images/team/dana_1024.png" alt="" class="aspect-3/2 w-full rounded-2xl object-cover object-[center_20%]" />
+          <div class="absolute inset-0 bg-gray-600/30 rounded-2xl pointer-events-none"></div>
+        </div>
         <h3 class="mt-6 text-lg/8 font-semibold tracking-tight text-gray-900">Dipl.-Kffr. Dana Adler</h3>
         <p class="text-base/7 text-gray-700">Steuerberaterin</p>
         <ul role="list" class="mt-6 flex gap-x-6">
@@ -28,8 +31,11 @@
           </li>
         </ul>
       </li>
-      <li>
-        <img src="/images/team/ardiana_1024.png" alt="" class="aspect-3/2 w-full rounded-2xl object-cover object-top" />
+      <li class="team-slide-in team-stagger-2">
+        <div class="relative">
+          <img src="/images/team/ardiana_1024.png" alt="" class="aspect-3/2 w-full rounded-2xl object-cover object-top" />
+          <div class="absolute inset-0 bg-gray-600/30 rounded-2xl pointer-events-none"></div>
+        </div>
         <h3 class="mt-6 text-lg/8 font-semibold tracking-tight text-gray-900">Ardiana Kadolli</h3>
         <p class="text-base/7 text-gray-700">Steuerfachangestellte</p>
         <ul role="list" class="mt-6 flex gap-x-6">
@@ -51,8 +57,11 @@
           </li>
         </ul>
       </li>
-      <li>
-        <img src="/images/team/buchhalterin.png" alt="" class="aspect-3/2 w-full rounded-2xl object-cover object-[center_20%]" />
+      <li class="team-slide-in team-stagger-3">
+        <div class="relative">
+          <img src="/images/team/buchhalterin.png" alt="" class="aspect-3/2 w-full rounded-2xl object-cover object-[center_20%]" />
+          <div class="absolute inset-0 bg-gray-600/30 rounded-2xl pointer-events-none"></div>
+        </div>
         <h3 class="mt-6 text-lg/8 font-semibold tracking-tight text-gray-900">Vorname Nachname</h3>
         <p class="text-base/7 text-gray-700">Buchhaltung</p>
         <ul role="list" class="mt-6 flex gap-x-6">
@@ -77,3 +86,22 @@
     </ul>
   </div>
 </div>
+
+<script>
+  const observerOptions = {
+    threshold: 0.2,
+    rootMargin: '0px 0px -100px 0px'
+  };
+
+  const teamObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.team-slide-in').forEach(el => {
+    teamObserver.observe(el);
+  });
+</script>
